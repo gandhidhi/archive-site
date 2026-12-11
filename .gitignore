@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+dist/
+# 作品データの元ファイルは公開リポジトリに入れない
+*.xlsx
+data/import/*.json
+.DS_Store
