@@ -60,7 +60,7 @@ pnpm dev                                 # http://localhost:8787 、管理画面
 2. Workers の Browser Rendering を有効にする（ダッシュボード）
 3. Cloudflare Zero Trust → Access で、`archive-site.proto-ixd.org/admin` を守るアプリを作り、許可するメールアドレスを登録する。チームドメインと AUD を `wrangler.jsonc` の `ACCESS_TEAM_DOMAIN`・`ACCESS_AUD` に書く
 4. `pnpm deploy`（`archive-site.proto-ixd.org` はカスタムドメインとして自動で割り当てられる）
-5. GitHub の Settings → Secrets に `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID`、Variables に `DEPLOY_ENABLED=true` を入れると、以後は `main` への push で自動公開される
+5. GitHub の Settings → Secrets に `CLOUDFLARE_API_TOKEN`（Cloudflare の API トークン。秘密）、Variables に `CLOUDFLARE_ACCOUNT_ID`（秘密ではない）と `DEPLOY_ENABLED=true` を入れると、以後は `main` への push で自動公開される
 
 ### 作品データの取り込み
 
