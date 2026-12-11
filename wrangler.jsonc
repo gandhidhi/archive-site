@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toiatsume",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // public/ の CSS・JS をそのまま配信する
+  "assets": { "directory": "public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "toiatsume",
+      "database_id": "683d40f5-b5c4-4e09-b94a-3811246a9bf2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "THUMBS", "bucket_name": "toiatsume-thumbs" }],
+  // サムネイルの自動撮影（Cloudflare Browser Rendering）
+  "browser": { "binding": "BROWSER" },
+  "vars": {
+    "SITE_NAME": "トイアツメ",
+    "REPO_URL": "https://github.com/gandhidhi/archive-site",
+    // Cloudflare Access の設定（秘密ではない）。管理画面のログイン確認に使う
+    "ACCESS_TEAM_DOMAIN": "old-water-4971.cloudflareaccess.com",
+    "ACCESS_AUD": "51641e983662ad2866e575225cf44b345f74a974760829c785072effd5e78939"
+  },
+  "routes": [{ "pattern": "archive-site.proto-ixd.org", "custom_domain": true }]
+}
