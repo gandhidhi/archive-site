@@ -10,8 +10,7 @@
     {
       "binding": "DB",
       "database_name": "toiatsume",
-      // 本番の D1 を作ったら `wrangler d1 create toiatsume` の結果に置き換える
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "683d40f5-b5c4-4e09-b94a-3811246a9bf2",
       "migrations_dir": "migrations"
     }
   ],

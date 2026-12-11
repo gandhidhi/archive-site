@@ -48,6 +48,7 @@
 
 ## フェーズ5: 公開
 - [ ]（手動）サブドメイン `archive-site.proto-ixd.org` を Worker に割り当て
-- [ ] 本番の D1・R2 作成とデプロイ
+- [x] 本番の D1・R2 作成（D1 `toiatsume` APAC、R2 `toiatsume-thumbs`）、スキーマ適用、2026年度テクノロジー27件の投入
+- [ ] 本番へのデプロイ
 - [x] GitHub Actions で main への push 時に自動デプロイ（Secrets と Variables `DEPLOY_ENABLED=true` を入れると有効）
 - [ ] 公開後の確認（全リンク、表示、スマホ）
