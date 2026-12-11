@@ -21,8 +21,8 @@
     "SITE_NAME": "トイアツメ",
     "REPO_URL": "https://github.com/gandhidhi/archive-site",
     // Cloudflare Access の設定（秘密ではない）。管理画面のログイン確認に使う
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "old-water-4971.cloudflareaccess.com",
+    "ACCESS_AUD": "51641e983662ad2866e575225cf44b345f74a974760829c785072effd5e78939"
   },
   "routes": [{ "pattern": "archive-site.proto-ixd.org", "custom_domain": true }]
 }
