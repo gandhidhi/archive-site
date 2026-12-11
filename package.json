@@ -1,0 +1,28 @@
+{
+  "name": "toiatsume",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply toiatsume --local",
+    "db:migrate:remote": "wrangler d1 migrations apply toiatsume --remote"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
+    "hono": "^5.0.1",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

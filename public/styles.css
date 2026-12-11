@@ -1,0 +1,542 @@
+/* トイアツメ — 参考サイトの構造（ヘッダー帯・注意書き・カードグリッド・詳細ダイアログ）にならう */
+:root {
+  --ink: #1f2a2c;
+  --muted: #5b6668;
+  --paper: #fbf6ea;
+  --card: #fffdf7;
+  --line: #e4dccb;
+  --teal: #087f88;
+  --teal-dark: #06646b;
+  --accent: #e0564f;
+  --notice: #fbecb0;
+  --radius: 14px;
+  --yellow: #f6edc4;
+  --pink: #f6d9dc;
+  --lilac: #e6ddf3;
+  --lime: #dcedd0;
+  --blue: #d5e9f1;
+  --orange: #f8dfc4;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--teal-dark);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: #fff;
+  padding: 0.5rem 1rem;
+}
+
+/* ヘッダー帯 */
+.site-header {
+  background: var(--teal);
+  border-top: 6px solid var(--accent);
+  color: #fff;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+  background: var(--notice);
+  color: var(--ink);
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  transform: rotate(-6deg);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.brand-name {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.brand-tagline {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+main {
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 注意書き・説明 */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.notice {
+  flex: 1 1 32rem;
+  background: var(--notice);
+  border-left: 4px solid var(--teal);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.92rem;
+  border-radius: 4px;
+}
+.notice p {
+  margin: 0;
+}
+.notice strong {
+  display: block;
+  color: var(--teal-dark);
+}
+.year-nav,
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.year-nav a,
+.course-nav a {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.year-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.course-nav {
+  margin-bottom: 1rem;
+}
+.course-nav-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* コレクション */
+.collection {
+  margin-top: 2rem;
+}
+.collection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.4rem;
+}
+.collection-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.collection-head h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.collection-year {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-right: 0.6rem;
+  font-weight: 600;
+}
+.work-count {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.collection-desc {
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+/* カードグリッド */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+@media (max-width: 1000px) {
+  .works-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+}
+
+.work-card {
+  margin: 0;
+}
+.work-open {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.work-open:hover,
+.work-open:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 var(--ink);
+  outline: none;
+}
+.work-open:focus-visible {
+  border-color: var(--ink);
+}
+.work-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  padding: 1.6rem 0.9rem 0.9rem;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.art-yellow {
+  background-color: var(--yellow);
+}
+.art-pink {
+  background-color: var(--pink);
+}
+.art-lilac {
+  background-color: var(--lilac);
+}
+.art-lime {
+  background-color: var(--lime);
+}
+.art-blue {
+  background-color: var(--blue);
+}
+.art-orange {
+  background-color: var(--orange);
+}
+.work-number {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.7rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.work-screenshot,
+.work-noimage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: #fff;
+}
+.work-noimage {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--line);
+}
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.8rem 0.9rem 1rem;
+  flex: 1;
+}
+.work-question {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.work-student {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+/* 詳細ダイアログ */
+.work-dialog {
+  width: min(640px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+.work-dialog::backdrop {
+  background: rgba(20, 30, 32, 0.55);
+}
+.dialog-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 1rem;
+}
+.dialog-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-thumb:empty {
+  display: none;
+}
+.dialog-body {
+  padding: 1.1rem 1.4rem 1.5rem;
+}
+.dialog-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.dialog-body h2,
+.work-detail h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.dialog-student {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+}
+.dialog-desc {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+.dialog-desc:empty {
+  display: none;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  border: 2px solid var(--ink);
+}
+.button-primary {
+  background: var(--ink);
+  color: #fff;
+}
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+.button-danger {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+
+/* 詳細ページ */
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.work-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .work-detail {
+    grid-template-columns: 1fr;
+  }
+}
+.work-detail-thumb img,
+.work-detail-thumb .work-noimage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.work-meta {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 1rem;
+}
+.work-meta div {
+  display: flex;
+  gap: 1rem;
+}
+.work-meta dt {
+  width: 3em;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.work-meta dd {
+  margin: 0;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+}
+.pager a {
+  max-width: 45%;
+}
+
+.empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* フッター */
+.site-footer {
+  background: var(--ink);
+  color: #e8e4da;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+.footer-brand {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.footer-github {
+  flex: 1 1 28rem;
+  font-size: 0.88rem;
+}
+.footer-github p:not(.footer-label) {
+  margin: 0 0 0.4rem;
+}
+.footer-github a {
+  color: #9fe3e8;
+}
+.footer-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+.footer-note {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-open {
+    transition: none;
+  }
+  .work-open:hover,
+  .work-open:focus-visible {
+    transform: none;
+  }
+}
